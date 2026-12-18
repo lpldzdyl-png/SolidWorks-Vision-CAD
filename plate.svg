@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="410" viewBox="0 0 1080 410">
+<title>DXF profile read back from plate.dxf, dimensions in millimetres</title>
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#264259" stroke-width="0.7"/></pattern></defs>
+<rect width="1080" height="410" fill="#0c2339" rx="16"/>
+<rect x="460" y="10" width="600" height="390" fill="url(#grid)"/>
+<g font-family="Consolas, monospace" font-size="20" fill="#78e6d3">
+<text x="53" y="71">DXF   /   01</text>
+<text x="50" y="140" font-size="43" font-weight="bold" font-family="Arial,sans-serif" fill="#f5fbff">Mounting plate</text>
+<path d="M53 169H406" stroke="#47637b"/>
+<g fill="#c7dce9" font-size="21">
+<text x="53" y="216">Outline</text><text x="265" y="216">120 × 80</text>
+<text x="53" y="257">Centre bore</text><text x="265" y="257">Ø38</text>
+<text x="53" y="298">Mounting</text><text x="265" y="298">4 × Ø8</text>
+</g>
+<text x="53" y="363" font-size="17">PROFILE VERIFIED  /  mm</text>
+<g transform="translate(540,354) scale(3.75,-3.75)" stroke="#8cf7e0" stroke-width=".6">
+<polygon points="0,6 6,0 114,0 120,6 120,74 114,80 6,80 0,74" fill="#164e5b"/><circle cx="12.0" cy="12.0" r="4.0" fill="#0c2339"/><circle cx="12.0" cy="68.0" r="4.0" fill="#0c2339"/><circle cx="108.0" cy="12.0" r="4.0" fill="#0c2339"/><circle cx="108.0" cy="68.0" r="4.0" fill="#0c2339"/><circle cx="60.0" cy="40.0" r="19.0" fill="#0c2339"/>
+<g stroke-width=".23" stroke="#dbf6ff"><path d="M6.0 12.0h12 M12.0 6.0v12"/><path d="M6.0 68.0h12 M12.0 62.0v12"/><path d="M102.0 12.0h12 M108.0 6.0v12"/><path d="M102.0 68.0h12 M108.0 62.0v12"/><path d="M54.0 40.0h12 M60.0 34.0v12"/></g>
+<path fill="none" stroke="#a3bfd1" stroke-width=".3" stroke-dasharray="2,1" d="M-2 40H122 M60 -2V82 M12 12H108V68H12Z"/>
+</g>
+<path d="M540 60V22 M990 60V22 M540 32H738 M792 32H990 M554 25L540 32L554 39 M976 25L990 32L976 39 M535 54H496 M535 354H496 M506 54V180 M506 228V354 M500 67L506 54L512 67 M500 341L506 354L512 341" stroke="#95b9c9" stroke-width="1.5" fill="none"/>
+<text x="765" y="39" text-anchor="middle">120</text><text x="506" y="212" text-anchor="middle">80</text>
+</g></svg>
