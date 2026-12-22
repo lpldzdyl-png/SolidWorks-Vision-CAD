@@ -1,4 +1,4 @@
-SolidWorks Vision CAD 1.1.1  |  Codex 增强版  |  Windows x64
+SolidWorks Vision CAD 1.2.0  |  Codex 增强版  |  Windows x64
 
 一、准备
 
@@ -8,6 +8,9 @@ SolidWorks Vision CAD 1.1.1  |  Codex 增强版  |  Windows x64
 无需管理员权限。安装时不启动 CAD，也不自动注册 MCP 服务。
 安装目录默认为 %USERPROFILE%\.codex\skills\solidworks-automation。
 如果配置了 CODEX_HOME，则使用该目录下的 skills\solidworks-automation。
+
+Blender 为可选软件，需自行安装。便携版可设置用户环境变量 BLENDER_EXE 为 blender.exe 完整路径，然后重启 Codex。
+仅做网格和 DXF 转换不用启动 SolidWorks。需要 SW 参考件时请先确认 SolidWorks 可用。
 
 二、试用
 
@@ -19,6 +22,9 @@ SolidWorks Vision CAD 1.1.1  |  Codex 增强版  |  Windows x64
 用户提供的图片、私有图纸和内部项目标识不应用于外部检索。
 外观估算不能替代实测尺寸。母件副本保留特征，分件脚本导出的独立实体不带参数化历史。
 套口、曲面或局部分割需要另行处理。分割完成后请核对位置、配合和预览。
+
+也可以试用 Blender。输入“用 Blender 做外径 8 mm、高 3 mm、孔径 2 mm 的斜纹环，24 道纹，纹深 0.18 mm。导出 STL 和 Z=1.5 mm 的 DXF 截面。”
+导入 SW 的网格是图形参考件。后续需要尺寸驱动时，请保留原始机械模型或重建特征。
 
 三、维护
 

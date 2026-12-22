@@ -1,12 +1,30 @@
-# SolidWorks Vision CAD · 识图建模与智能分件
+# SolidWorks Vision CAD · 识图建模、智能分件与 Blender 联动
 
-**增强版 1.1.1** · Windows x64 · Python 3.10+ · [English](README.en.md)
+**增强版 1.2.0** · Windows x64 · Python 3.10+ · [English](README.en.md)
 
-在 Codex 里说出物品名称，先看有出处的实物图，选好款式再建模。已经有 SolidWorks 零件时，可以让 AI 先检查实体和接缝，在副本上分件，另存各个零件并核对几何。
+在 Codex 里说出要做的零件和交付格式。用 SolidWorks 保留孔位和配合尺寸，用 Blender 做细纹与浮雕，用 AutoCAD 处理二维图纸。仍支持看图选款和在零件副本上智能分件。
 
-[下载 AI 技能包](https://raw.githubusercontent.com/lpldzdyl-png/SolidWorks-Vision-CAD/main/solidworks-automation.zip) · [下载 Windows 安装包](https://raw.githubusercontent.com/lpldzdyl-png/SolidWorks-Vision-CAD/main/SolidWorks-Vision-CAD-1.1.1-Windows.zip) · [阅读 SKILL.md](SKILL.md) · [完整源码 ZIP](https://raw.githubusercontent.com/lpldzdyl-png/SolidWorks-Vision-CAD/main/SolidWorks-Vision-CAD-1.1.1-source.zip)
+[下载 AI 技能包](https://raw.githubusercontent.com/lpldzdyl-png/SolidWorks-Vision-CAD/main/solidworks-automation.zip) · [下载 Windows 安装包](https://raw.githubusercontent.com/lpldzdyl-png/SolidWorks-Vision-CAD/main/SolidWorks-Vision-CAD-1.2.0-Windows.zip) · [阅读 SKILL.md](SKILL.md) · [完整源码 ZIP](https://raw.githubusercontent.com/lpldzdyl-png/SolidWorks-Vision-CAD/main/SolidWorks-Vision-CAD-1.2.0-source.zip)
 
-**选哪个文件？** AI 客户端使用 `solidworks-automation.zip`，内含 307 个技能文件。Windows 用户使用带 `Windows` 的一键安装包。开发者下载带 `source` 的完整源码包，包含测试、文档与可复现的打包脚本。
+**选哪个文件？** AI 客户端使用 `solidworks-automation.zip`，内含 313 个技能文件。Windows 用户使用带 `Windows` 的一键安装包。开发者下载带 `source` 的完整源码包，包含测试、文档与可复现的打包脚本。
+
+## 1.2.0 新增 Blender 建模与转换
+
+> 用 Blender 做一个外径 8 mm、高 3 mm、中心孔直径 2 mm 的斜纹环，24 道纹，纹深 0.18 mm。保留 BLEND，导出毫米 STL 和 Z=1.5 mm 的 DXF 截面，再存成 SolidWorks 参考件并核对尺寸。
+
+![斜纹环导入 SolidWorks 后的等轴测、正面、顶部和右侧视图](blender-ring.png)
+
+这个例子用 Blender 5.1.0 和 SolidWorks 2024 SP5.0 运行过。STL 回读和 SW 包围盒均为 **8 × 8 × 3 mm**，截面包含两个闭合轮廓。[查看复现命令与检查项](examples.md#blender)
+
+| 想做什么 | 输入和结果 |
+| --- | --- |
+| 在网格上继续雕刻 | STL、OBJ 需指定单位，GLB 按米读取。生成 BLEND 和毫米 STL |
+| 交给切片软件 | 从 BLEND 导出 STL，回读尺寸、三角面和拓扑。打印前仍须检查壁厚和间隙 |
+| 交给二维 CAD | 按世界 Z 高度取水平截面，输出 DXF 闭合折线。仅含轮廓，不含尺寸标注 |
+| 将二维轮廓拉伸 | 仅接收 XY 平面闭合直边 LWPOLYLINE，给出高度后生成等截面体 |
+| 在 SolidWorks 对照外形 | 生成图形参考 SLDPRT，附四视图和尺寸检查。需要可编辑孔、草图或配合时，保留原生母件或按尺寸重建 |
+
+**Blender 需单独安装。** 支持 PATH 和 Windows 标准安装目录。便携版可把 `BLENDER_EXE` 设为 `blender.exe` 的完整路径，重启客户端后生效。只做 Blender 与 DXF 转换无需启动 SolidWorks 或 AutoCAD。原生 DWG 仍由 AutoCAD 工作流处理。
 
 ## 给 AI 使用
 
@@ -48,7 +66,7 @@
 | 单实体，平面可以完整切开 | 支持沿 X、Y、Z 轴法向的贯穿平面和连续分割，隐藏的相交实体也会受影响 |
 | 套口、斜面、曲面接缝或局部切割 | 先核对结构，再单独重建或使用合适的原生操作 |
 
-**两项增强能力均在试用阶段。** 分件脚本导出独立的静态实体，不继承原参数历史。`geometry_checked` 表示通过脚本的几何检查，仍需查看预览和核对配合。照片无法提供的内部结构、加工尺寸与公差需要另行确认。
+**三项增强能力均在试用阶段。** 分件脚本导出独立的静态实体，不继承原参数历史。`geometry_checked` 表示通过脚本的几何检查，仍需查看预览和核对配合。照片无法提供的内部结构、加工尺寸与公差需要另行确认。
 
 ## 可以复现的 DXF 示例
 
@@ -73,4 +91,4 @@ py -3 -X utf8 install.py --verify
 
 ## 来源
 
-基于 [SolidWorks Automation Skill 2.2.0](https://github.com/wzyn20051216/solidworks-automation-skill) 的增强版，保留原项目的 [MIT 许可和版权声明](LICENSE)。增强版版本号独立维护。仓库不含 SolidWorks、AutoCAD 或其许可证。
+基于 [SolidWorks Automation Skill 2.2.0](https://github.com/wzyn20051216/solidworks-automation-skill) 的增强版，保留原项目的 [MIT 许可和版权声明](LICENSE)。增强版版本号独立维护。仓库不含 SolidWorks、AutoCAD、Blender 或其许可证。
